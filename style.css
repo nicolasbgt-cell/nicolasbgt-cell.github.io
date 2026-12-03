@@ -116,6 +116,12 @@ section { margin-bottom: 3em; }
 /* ===== Pages de projet (réutilisables) ===== */
 .project-page {
     max-width: 800px;
+    overflow-wrap: break-word;
+}
+.project-page *,
+.project-page *::before,
+.project-page *::after {
+    box-sizing: border-box;
 }
 .project-nav {
     display: flex;
@@ -140,15 +146,18 @@ section { margin-bottom: 3em; }
     color: var(--muted);
     font-size: 1.1em;
 }
+.project-page img,
 .project-image {
     display: block;
+    width: auto;
     max-width: 100%;
     height: auto;
     margin: 1.5em auto;
     border-radius: 12px;
     border: 1px solid #262a33;
 }
-.project-page main p {
+.project-page main p,
+.project-page main li {
     text-align: left;
 }
 .project-page ul {
@@ -204,5 +213,5 @@ section { margin-bottom: 3em; }
 }
 @media (max-width: 600px) {
     .buttons { flex-direction: column; }
-    .button { width: 100%; box-sizing: border-box; }
+    .button { width: 100%; }
 }
