@@ -1,1 +1,60 @@
-href="https://nicolasbgt.itch.io/pacman-42?secret=MGLZhanZjjalxuTeehx2uCzE9as
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="../../style.css">
+		<title>Pac-Man</title>
+	</head>
+	<body class="project-page">
+		<nav class="project-nav">
+			<a class="back-link" href="../../index.html">← Retour à l'accueil</a>
+			<span class="lang-switch">
+				<span class="active" aria-current="true">FR</span> | <a href="pacman_en.html" hreflang="en">EN</a>
+			</span>
+		</nav>
+		<header class="project-header">
+			<h1>Pac-Man</h1>
+			<p class="project-subtitle">Le jeu d'arcade, reproduit en Python. Projet réalisé en binôme à 42.</p>
+			<img class="project-image" src="../../assets/display_PM.png" alt="Capture d'écran du jeu Pac-Man">
+		</header>
+		<main>
+			<section>
+				<h2>Ce que fait le projet</h2>
+				<p>Un Pac-Man complet : on déplace Pac-Man dans un labyrinthe pour manger toutes les pastilles avant la fin du temps, en évitant les fantômes. Le jeu compte dix niveaux, des vies, un score, des super-pastilles, un tableau des meilleurs scores et deux thèmes de couleur (rouge et bleu). Les labyrinthes sont générés automatiquement.</p>
+			</section>
+			<section>
+				<h2>Un projet à deux</h2>
+				<p>Réalisé avec Tiphaine Lalonde. Tiphaine a conçu la logique du jeu : moteur, comportement des fantômes, collisions, règles, tests automatisés. Moi, j'ai réalisé l'affichage : intégration et validation du générateur de labyrinthes, rendu graphique avec Pygame, écrans et thèmes.</p>
+			</section>
+			<section>
+				<h2>Ce que j'ai appris</h2>
+				<ul>
+					<li>Pygame : les frames, l'affichage des images avec blit et la superposition d'images</li>
+					<li>Gérer les commandes clavier avec Pygame</li>
+					<li>Lire et écrire des fichiers JSON (configuration, meilleurs scores)</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Technologies</h2>
+				<ul class="tags">
+					<li>Python</li>
+					<li>Pygame</li>
+					<li>pytest</li>
+					<li>flake8</li>
+					<li>mypy</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Jouer et voir le code</h2>
+				<div class="buttons">
+					<a class="button" href="https://nicolasbgt.itch.io/pacman-42">Télécharger le jeu (Windows et Linux)</a>
+					<a class="button" href="https://github.com/nicolasbgt-cell/PacMan">Voir le code sur GitHub</a>
+				</div>
+			</section>
+		</main>
+		<footer class="project-footer">
+			<p class="credits">Les labyrinthes sont générés avec le package A-Maze-ing fourni dans le cadre du projet. Les sprites ont été générés avec Gemini.</p>
+		</footer>
+	</body>
+</html>
