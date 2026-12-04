@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="../style.css">
+		<title>Rubik's Cube</title>
+	</head>
+	<body class="project-page">
+		<nav class="project-nav">
+			<a class="back-link" href="../index_en.html">← Back to home</a>
+			<span class="lang-switch">
+				<a href="rubiks_fr.html" hreflang="fr">FR</a> | <span class="active" aria-current="true">EN</span>
+			</span>
+		</nav>
+		<header class="project-header">
+			<h1>Rubik's Cube</h1>
+			<p class="project-subtitle">A C program that solves a Rubik's cube on its own, step by step. Personal project.</p>
+			<video class="project-video" autoplay loop muted playsinline controls aria-label="Demo of the Rubik's cube solver running in the terminal">
+				<source src="../assets/demo_RB_video.mp4" type="video/mp4">
+				Your browser cannot play this video.
+			</video>
+		</header>
+		<main>
+			<section>
+				<h2>What the project does</h2>
+				<p>The program shuffles a Rubik's cube at random, displays it in colour in the terminal, then solves it by itself, animating every move. A menu lets you shuffle, solve, or measure performance (number of moves per step and computation time).</p>
+			</section>
+			<section>
+				<h2>How it solves the cube</h2>
+				<p>It follows the layer-by-layer method, like a human would: first the white cross, white corners and middle edges, then the yellow cross, yellow edges and finally the yellow corners.</p>
+			</section>
+			<section>
+				<h2>A personal project</h2>
+				<p>Built on my own, from designing the solver to displaying it in the terminal.</p>
+			</section>
+			<section>
+				<h2>Timeline and tools</h2>
+				<p>Built from June to the end of October 2026. I used Claude Code to help me debug the white cross and to carry out the end-of-project tests.</p>
+			</section>
+			<section>
+				<h2>What I learned</h2>
+				<ul>
+					<li>Understanding the solving algorithm and turning it into C code</li>
+					<li>Redoing linked lists</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Technologies</h2>
+				<ul class="tags">
+					<li>C</li>
+					<li>Make</li>
+				</ul>
+			</section>
+			<section>
+				<h2>See the code</h2>
+				<div class="buttons">
+					<a class="button" href="https://github.com/nicolasbgt-cell/Rubiks_Cube">See the code on GitHub</a>
+				</div>
+			</section>
+		</main>
+	</body>
+</html>

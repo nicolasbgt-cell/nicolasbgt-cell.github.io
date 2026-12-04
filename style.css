@@ -75,7 +75,8 @@ section { margin-bottom: 3em; }
 /* Cartes */
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, calc((100% - 48px) / 3));
+    justify-content: center;
     gap: 24px;
 }
 .card {
@@ -214,4 +215,14 @@ section { margin-bottom: 3em; }
 @media (max-width: 600px) {
     .buttons { flex-direction: column; }
     .button { width: 100%; }
+}
+
+/* Vidéo de démo (pages Rubik's) */
+.project-page .project-video {
+    display: block;
+    width: min(640px, 100%);
+    max-width: 100%;
+    height: auto;
+    margin: 1.5em auto;
+    border-radius: 12px;
 }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="../style.css">
+		<title>Rubik's Cube</title>
+	</head>
+	<body class="project-page">
+		<nav class="project-nav">
+			<a class="back-link" href="../index.html">← Retour à l'accueil</a>
+			<span class="lang-switch">
+				<span class="active" aria-current="true">FR</span> | <a href="rubiks_en.html" hreflang="en">EN</a>
+			</span>
+		</nav>
+		<header class="project-header">
+			<h1>Rubik's Cube</h1>
+			<p class="project-subtitle">Un programme en C qui résout un Rubik's cube tout seul, étape par étape. Projet personnel.</p>
+			<video class="project-video" autoplay loop muted playsinline controls aria-label="Démonstration du solveur de Rubik's cube dans le terminal">
+				<source src="../assets/demo_RB_video.mp4" type="video/mp4">
+				Votre navigateur ne peut pas lire cette vidéo.
+			</video>
+		</header>
+		<main>
+			<section>
+				<h2>Ce que fait le projet</h2>
+				<p>Le programme mélange un Rubik's cube au hasard, l'affiche en couleurs dans le terminal, puis le résout tout seul en animant chaque mouvement. Un menu permet de mélanger, de résoudre, ou de mesurer les performances (nombre de mouvements par étape et temps de calcul).</p>
+			</section>
+			<section>
+				<h2>Comment il résout le cube</h2>
+				<p>Il suit la méthode « couche par couche », comme un humain : d'abord la croix blanche, les coins blancs et les arêtes du milieu, puis la croix jaune, les arêtes jaunes et enfin les coins jaunes.</p>
+			</section>
+			<section>
+				<h2>Un projet personnel</h2>
+				<p>Réalisé seul, de la conception du solveur à l'affichage dans le terminal.</p>
+			</section>
+			<section>
+				<h2>Durée et outils</h2>
+				<p>Projet réalisé de juin à fin octobre 2026. J'ai utilisé Claude Code pour m'aider à déboguer la croix blanche et pour réaliser les tests de fin de projet.</p>
+			</section>
+			<section>
+				<h2>Ce que j'ai appris</h2>
+				<ul>
+					<li>Comprendre l'algorithme de résolution et le traduire en code C</li>
+					<li>Refaire les listes chaînées</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Technologies</h2>
+				<ul class="tags">
+					<li>C</li>
+					<li>Make</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Voir le code</h2>
+				<div class="buttons">
+					<a class="button" href="https://github.com/nicolasbgt-cell/Rubiks_Cube">Voir le code sur GitHub</a>
+				</div>
+			</section>
+		</main>
+	</body>
+</html>
