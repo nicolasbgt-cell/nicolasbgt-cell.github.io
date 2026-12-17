@@ -1,11 +1,124 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <h1>Libft</h1>
-        <p>pomme et poire</p>
-    </body>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="../../style.css">
+		<title>Libft</title>
+		<style>.project-page pre { white-space: pre-wrap; overflow-x: auto; }</style>
+	</head>
+	<body class="project-page">
+		<nav class="project-nav">
+			<a class="back-link" href="../../index.html">← Retour à l'accueil</a>
+			<span class="lang-switch">
+				<span class="active" aria-current="true">FR</span> | <a href="libft_en.html" hreflang="en">EN</a>
+			</span>
+		</nav>
+		<header class="project-header">
+			<h1>Libft</h1>
+			<p class="project-subtitle">Ma propre bibliothèque C de fonctions usuelles. Projet du cursus 42.</p>
+		</header>
+		<main>
+			<section>
+				<h2>Ce que fait le projet</h2>
+				<p>Ce projet vise à coder une bibliothèque C regroupant les fonctions usuelles que nous pourrons utiliser dans nos futurs projets. La bibliothèque compte 43 fonctions, compilées dans une archive <code>libft.a</code>.</p>
+			</section>
+			<section>
+				<h2>Technologies</h2>
+				<ul class="tags">
+					<li>C</li>
+					<li>gcc</li>
+					<li>Makefile</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Compiler et utiliser</h2>
+				<h3>Compilation</h3>
+				<pre><code>git clone https://github.com/nicolasbgt-cell/Libft.git
+cd Libft
+make</code></pre>
+				<h3>Utilisation</h3>
+				<p>Inclure le header dans ton fichier C :</p>
+				<pre><code>#include "libft.h"</code></pre>
+				<p>Compiler avec la bibliothèque :</p>
+				<pre><code>gcc mon_fichier.c libft.a -o mon_programme</code></pre>
+				<h3>Nettoyage</h3>
+				<pre><code>make clean    # supprime les fichiers objets
+make fclean   # supprime les fichiers objets et libft.a
+make re       # recompile tout</code></pre>
+			</section>
+			<section>
+				<h2>Les fonctions</h2>
+				<h3>Fonctions de caractères</h3>
+				<ul>
+					<li><code>int ft_isalpha(int c);</code><br>Vérifie si le caractère est alphabétique.</li>
+					<li><code>int ft_isdigit(int c);</code><br>Vérifie si le caractère est un chiffre.</li>
+					<li><code>int ft_isalnum(int c);</code><br>Vérifie si le caractère est alphanumérique.</li>
+					<li><code>int ft_isascii(int c);</code><br>Vérifie si le caractère est dans la table ASCII.</li>
+					<li><code>int ft_isprint(int c);</code><br>Vérifie si le caractère est imprimable.</li>
+					<li><code>int ft_toupper(int c);</code><br>Convertit un caractère en majuscule.</li>
+					<li><code>int ft_tolower(int c);</code><br>Convertit un caractère en minuscule.</li>
+				</ul>
+				<h3>Fonctions de mémoire</h3>
+				<ul>
+					<li><code>void *ft_memset(void *b, int c, size_t n);</code><br>Remplit une zone mémoire avec un octet.</li>
+					<li><code>void ft_bzero(void *s, size_t n);</code><br>Met une zone mémoire à zéro.</li>
+					<li><code>void *ft_memcpy(void *dest, const void *src, size_t count);</code><br>Copie une zone mémoire.</li>
+					<li><code>void *ft_memmove(void *dest, const void *src, size_t size);</code><br>Copie une zone mémoire en gérant les chevauchements.</li>
+					<li><code>void *ft_memchr(const void *s, int c, size_t n);</code><br>Cherche un octet dans une zone mémoire.</li>
+					<li><code>int ft_memcmp(const void *s1, const void *s2, size_t n);</code><br>Compare deux zones mémoire.</li>
+					<li><code>void *ft_calloc(size_t n, size_t size);</code><br>Alloue et initialise une zone mémoire à zéro.</li>
+				</ul>
+				<h3>Fonctions de chaînes</h3>
+				<ul>
+					<li><code>size_t ft_strlen(const char *s);</code><br>Calcule la longueur d'une chaîne.</li>
+					<li><code>size_t ft_strlcpy(char *dest, const char *src, size_t size);</code><br>Copie une chaîne avec limite de taille.</li>
+					<li><code>size_t ft_strlcat(char *dest, const char *src, size_t size);</code><br>Concatène une chaîne avec limite de taille.</li>
+					<li><code>char *ft_strchr(const char *s, int c);</code><br>Cherche un caractère dans une chaîne (depuis le début).</li>
+					<li><code>char *ft_strrchr(const char *s, int c);</code><br>Cherche un caractère dans une chaîne (depuis la fin).</li>
+					<li><code>int ft_strncmp(const char *s1, const char *s2, size_t n);</code><br>Compare deux chaînes sur n caractères.</li>
+					<li><code>char *ft_strnstr(const char *big, const char *little, size_t len);</code><br>Cherche une sous-chaîne dans une chaîne.</li>
+					<li><code>char *ft_strdup(const char *s);</code><br>Duplique une chaîne.</li>
+					<li><code>char *ft_substr(char const *s, unsigned int start, size_t len);</code><br>Extrait une sous-chaîne.</li>
+					<li><code>char *ft_strjoin(char const *s1, char const *s2);</code><br>Concatène deux chaînes.</li>
+					<li><code>char *ft_strtrim(char const *s1, char const *set);</code><br>Supprime des caractères en début et fin de chaîne.</li>
+					<li><code>char **ft_split(char const *s, char c);</code><br>Découpe une chaîne selon un délimiteur.</li>
+					<li><code>char *ft_strmapi(char const *s, char (*f)(unsigned int, char));</code><br>Applique une fonction à chaque caractère et retourne une nouvelle chaîne.</li>
+					<li><code>void ft_striteri(char *s, void (*f)(unsigned int, char *));</code><br>Applique une fonction à chaque caractère et modifie la chaîne en place.</li>
+				</ul>
+				<h3>Fonctions de conversion</h3>
+				<ul>
+					<li><code>int ft_atoi(const char *str);</code><br>Convertit une chaîne en entier.</li>
+					<li><code>char *ft_itoa(int n);</code><br>Convertit un entier en chaîne.</li>
+				</ul>
+				<p><code>ft_toupper</code> et <code>ft_tolower</code> convertissent aussi un caractère : elles sont listées avec les fonctions de caractères.</p>
+				<h3>Fonctions d'affichage</h3>
+				<ul>
+					<li><code>void ft_putchar_fd(char c, int fd);</code><br>Affiche un caractère sur un file descriptor.</li>
+					<li><code>void ft_putstr_fd(char *s, int fd);</code><br>Affiche une chaîne sur un file descriptor.</li>
+					<li><code>void ft_putendl_fd(char *s, int fd);</code><br>Affiche une chaîne suivie d'un saut de ligne sur un file descriptor.</li>
+					<li><code>void ft_putnbr_fd(int n, int fd);</code><br>Affiche un entier sur un file descriptor.</li>
+				</ul>
+				<h3>Fonctions de liste chaînée</h3>
+				<p>Elles utilisent la structure <code>t_list</code> définie dans <code>libft.h</code>, qui contient un pointeur <code>content</code> et un pointeur <code>next</code> vers l'élément suivant.</p>
+				<ul>
+					<li><code>t_list *ft_lstnew(void *content);</code><br>Crée un nouvel élément.</li>
+					<li><code>void ft_lstadd_front(t_list **lst, t_list *new);</code><br>Ajoute un élément en tête de liste.</li>
+					<li><code>void ft_lstadd_back(t_list **lst, t_list *new);</code><br>Ajoute un élément en fin de liste.</li>
+					<li><code>int ft_lstsize(t_list *lst);</code><br>Retourne la taille de la liste.</li>
+					<li><code>t_list *ft_lstlast(t_list *lst);</code><br>Retourne le dernier élément.</li>
+					<li><code>void ft_lstdelone(t_list *lst, void (*del)(void *));</code><br>Supprime un élément.</li>
+					<li><code>void ft_lstclear(t_list **lst, void (*del)(void *));</code><br>Supprime toute la liste.</li>
+					<li><code>void ft_lstiter(t_list *lst, void (*f)(void *));</code><br>Applique une fonction à chaque élément.</li>
+					<li><code>t_list *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));</code><br>Applique une fonction à chaque élément et retourne une nouvelle liste.</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Voir le code</h2>
+				<div class="buttons">
+					<a class="button" href="https://github.com/nicolasbgt-cell/Libft">Voir le code sur GitHub</a>
+				</div>
+			</section>
+		</main>
+	</body>
 </html>
