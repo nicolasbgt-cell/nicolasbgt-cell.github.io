@@ -5,7 +5,44 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<link rel="stylesheet" href="../../style.css">
 		<title>Libft</title>
-		<style>.project-page pre { white-space: pre-wrap; overflow-x: auto; }</style>
+		<style>
+		/* Styles propres à la page Libft */
+		.project-page pre { white-space: pre-wrap; overflow-x: auto; }
+		.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; padding-left: 0 !important; margin: 1.2em 0; }
+		.stats li { background: var(--surface); border: 1px solid #262a33; border-radius: 999px; padding: 4px 14px; font-family: var(--mono); font-size: 0.95em; color: var(--muted); }
+		.stats strong { color: var(--accent); }
+		.cmd { position: relative; background: var(--surface); border: 1px solid #262a33; border-radius: 10px; padding: 12px 16px; font-family: var(--mono); font-size: 0.9em; }
+		.cmd.has-copy { padding-right: 6.5em; }
+		.copy-btn { position: absolute; top: 8px; right: 8px; padding: 2px 10px; font-family: var(--mono); font-size: 0.8em; color: var(--accent); background: var(--bg); border: 1px solid var(--accent); border-radius: 6px; cursor: pointer; white-space: nowrap; }
+		.copy-btn:hover, .copy-btn:focus-visible { background: var(--accent); color: var(--bg); }
+		.fn-nav { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; background: var(--bg); border-bottom: 1px solid #262a33; }
+		.fn-nav a { padding: 2px 12px; border: 1px solid #262a33; border-radius: 999px; font-family: var(--mono); font-size: 0.85em; text-decoration: none; white-space: nowrap; }
+		.fn-nav a:hover { border-color: var(--accent); }
+		.fn-group { margin-top: 1.2em; scroll-margin-top: 4.5em; }
+		.fn-group summary { display: flex; align-items: baseline; gap: 10px; cursor: pointer; list-style: none; }
+		.fn-group summary::-webkit-details-marker { display: none; }
+		.fn-group summary::before { content: "▸"; color: var(--accent); font-family: var(--mono); transition: transform 0.2s; }
+		.fn-group[open] summary::before { transform: rotate(90deg); }
+		.fn-group summary h3 { display: inline; margin: 0; }
+		.fn-count { font-family: var(--mono); font-size: 0.85em; color: var(--muted); }
+		.fn-list { display: grid; gap: 10px; list-style: none; padding-left: 0 !important; margin: 0.8em 0; }
+		.fn-card { background: var(--surface); border: 1px solid #262a33; border-left: 3px solid #262a33; border-radius: 10px; padding: 10px 14px; transition: border-color 0.2s, transform 0.2s; }
+		.fn-card:hover { border-color: var(--accent); transform: translateX(3px); }
+		.fn-card code { display: block; font-family: var(--mono); font-size: 0.92em; overflow-wrap: anywhere; }
+		.fn-card p { margin: 4px 0 0; color: var(--muted); }
+		.tk-ret { color: #82aaff; }
+		.tk-fn { color: var(--accent); font-weight: bold; }
+		.tk-par { color: #e6c07b; }
+		.top-buttons { margin-bottom: 1em; }
+		@media (max-width: 600px) {
+			.fn-nav { position: static; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+			.fn-group { scroll-margin-top: 0; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.fn-card, .fn-group summary::before { transition: none; }
+			.fn-card:hover { transform: none; }
+		}
+		</style>
 	</head>
 	<body class="project-page">
 		<nav class="project-nav">
@@ -17,6 +54,14 @@
 		<header class="project-header">
 			<h1>Libft</h1>
 			<p class="project-subtitle">My own C library of usual functions. 42 curriculum project.</p>
+			<ul class="stats" aria-label="Project key figures">
+				<li hidden><strong data-stat="functions"></strong> functions</li>
+				<li hidden><strong data-stat="categories"></strong> categories</li>
+				<li><strong>C language</strong></li>
+			</ul>
+			<div class="buttons top-buttons">
+				<a class="button" href="https://github.com/nicolasbgt-cell/Libft">See the code on GitHub</a>
+			</div>
 		</header>
 		<main>
 			<section>
@@ -34,84 +79,104 @@
 			<section>
 				<h2>Build and use</h2>
 				<h3>Compilation</h3>
-				<pre><code>git clone https://github.com/nicolasbgt-cell/Libft.git
+				<pre class="cmd"><code>git clone https://github.com/nicolasbgt-cell/Libft.git
 cd Libft
 make</code></pre>
 				<h3>Usage</h3>
 				<p>Include the header in your C file:</p>
-				<pre><code>#include "libft.h"</code></pre>
+				<pre class="cmd"><code>#include "libft.h"</code></pre>
 				<p>Compile with the library:</p>
-				<pre><code>gcc my_file.c libft.a -o my_program</code></pre>
+				<pre class="cmd"><code>gcc my_file.c libft.a -o my_program</code></pre>
 				<h3>Cleaning</h3>
-				<pre><code>make clean    # removes the object files
+				<pre class="cmd"><code>make clean    # removes the object files
 make fclean   # removes the object files and libft.a
 make re       # recompiles everything</code></pre>
 			</section>
 			<section>
 				<h2>The functions</h2>
-				<h3>Character functions</h3>
-				<ul>
-					<li><code>int ft_isalpha(int c);</code><br>Checks whether the character is alphabetic.</li>
-					<li><code>int ft_isdigit(int c);</code><br>Checks whether the character is a digit.</li>
-					<li><code>int ft_isalnum(int c);</code><br>Checks whether the character is alphanumeric.</li>
-					<li><code>int ft_isascii(int c);</code><br>Checks whether the character is in the ASCII table.</li>
-					<li><code>int ft_isprint(int c);</code><br>Checks whether the character is printable.</li>
-					<li><code>int ft_toupper(int c);</code><br>Converts a character to uppercase.</li>
-					<li><code>int ft_tolower(int c);</code><br>Converts a character to lowercase.</li>
-				</ul>
-				<h3>Memory functions</h3>
-				<ul>
-					<li><code>void *ft_memset(void *b, int c, size_t n);</code><br>Fills a memory area with a byte.</li>
-					<li><code>void ft_bzero(void *s, size_t n);</code><br>Sets a memory area to zero.</li>
-					<li><code>void *ft_memcpy(void *dest, const void *src, size_t count);</code><br>Copies a memory area.</li>
-					<li><code>void *ft_memmove(void *dest, const void *src, size_t size);</code><br>Copies a memory area, handling overlaps.</li>
-					<li><code>void *ft_memchr(const void *s, int c, size_t n);</code><br>Searches for a byte in a memory area.</li>
-					<li><code>int ft_memcmp(const void *s1, const void *s2, size_t n);</code><br>Compares two memory areas.</li>
-					<li><code>void *ft_calloc(size_t n, size_t size);</code><br>Allocates a memory area and sets it to zero.</li>
-				</ul>
-				<h3>String functions</h3>
-				<ul>
-					<li><code>size_t ft_strlen(const char *s);</code><br>Computes the length of a string.</li>
-					<li><code>size_t ft_strlcpy(char *dest, const char *src, size_t size);</code><br>Copies a string with a size limit.</li>
-					<li><code>size_t ft_strlcat(char *dest, const char *src, size_t size);</code><br>Concatenates a string with a size limit.</li>
-					<li><code>char *ft_strchr(const char *s, int c);</code><br>Searches for a character in a string (from the start).</li>
-					<li><code>char *ft_strrchr(const char *s, int c);</code><br>Searches for a character in a string (from the end).</li>
-					<li><code>int ft_strncmp(const char *s1, const char *s2, size_t n);</code><br>Compares two strings over n characters.</li>
-					<li><code>char *ft_strnstr(const char *big, const char *little, size_t len);</code><br>Searches for a substring in a string.</li>
-					<li><code>char *ft_strdup(const char *s);</code><br>Duplicates a string.</li>
-					<li><code>char *ft_substr(char const *s, unsigned int start, size_t len);</code><br>Extracts a substring.</li>
-					<li><code>char *ft_strjoin(char const *s1, char const *s2);</code><br>Concatenates two strings.</li>
-					<li><code>char *ft_strtrim(char const *s1, char const *set);</code><br>Removes characters from the start and end of a string.</li>
-					<li><code>char **ft_split(char const *s, char c);</code><br>Splits a string on a delimiter.</li>
-					<li><code>char *ft_strmapi(char const *s, char (*f)(unsigned int, char));</code><br>Applies a function to each character and returns a new string.</li>
-					<li><code>void ft_striteri(char *s, void (*f)(unsigned int, char *));</code><br>Applies a function to each character, modifying the string in place.</li>
-				</ul>
-				<h3>Conversion functions</h3>
-				<ul>
-					<li><code>int ft_atoi(const char *str);</code><br>Converts a string to an integer.</li>
-					<li><code>char *ft_itoa(int n);</code><br>Converts an integer to a string.</li>
-				</ul>
-				<p><code>ft_toupper</code> and <code>ft_tolower</code> also convert a character: they are listed with the character functions.</p>
-				<h3>Output functions</h3>
-				<ul>
-					<li><code>void ft_putchar_fd(char c, int fd);</code><br>Writes a character to a file descriptor.</li>
-					<li><code>void ft_putstr_fd(char *s, int fd);</code><br>Writes a string to a file descriptor.</li>
-					<li><code>void ft_putendl_fd(char *s, int fd);</code><br>Writes a string followed by a newline to a file descriptor.</li>
-					<li><code>void ft_putnbr_fd(int n, int fd);</code><br>Writes an integer to a file descriptor.</li>
-				</ul>
-				<h3>Linked list functions</h3>
-				<p>They use the <code>t_list</code> structure defined in <code>libft.h</code>, which holds a <code>content</code> pointer and a <code>next</code> pointer to the following element.</p>
-				<ul>
-					<li><code>t_list *ft_lstnew(void *content);</code><br>Creates a new element.</li>
-					<li><code>void ft_lstadd_front(t_list **lst, t_list *new);</code><br>Adds an element at the front of the list.</li>
-					<li><code>void ft_lstadd_back(t_list **lst, t_list *new);</code><br>Adds an element at the end of the list.</li>
-					<li><code>int ft_lstsize(t_list *lst);</code><br>Returns the size of the list.</li>
-					<li><code>t_list *ft_lstlast(t_list *lst);</code><br>Returns the last element.</li>
-					<li><code>void ft_lstdelone(t_list *lst, void (*del)(void *));</code><br>Deletes one element.</li>
-					<li><code>void ft_lstclear(t_list **lst, void (*del)(void *));</code><br>Deletes the whole list.</li>
-					<li><code>void ft_lstiter(t_list *lst, void (*f)(void *));</code><br>Applies a function to each element.</li>
-					<li><code>t_list *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));</code><br>Applies a function to each element and returns a new list.</li>
-				</ul>
+				<nav class="fn-nav" aria-label="Function categories">
+					<a href="#cat-char">Character functions</a>
+					<a href="#cat-mem">Memory functions</a>
+					<a href="#cat-str">String functions</a>
+					<a href="#cat-conv">Conversion functions</a>
+					<a href="#cat-out">Output functions</a>
+					<a href="#cat-lst">Linked list functions</a>
+				</nav>
+				<details class="fn-group" id="cat-char" open>
+					<summary><h3>Character functions</h3> <span class="fn-count"></span></summary>
+					<ul class="fn-list">
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_isalpha</span>(<span class="tk-par">int c</span>);</code><p>Checks whether the character is alphabetic.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_isdigit</span>(<span class="tk-par">int c</span>);</code><p>Checks whether the character is a digit.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_isalnum</span>(<span class="tk-par">int c</span>);</code><p>Checks whether the character is alphanumeric.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_isascii</span>(<span class="tk-par">int c</span>);</code><p>Checks whether the character is in the ASCII table.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_isprint</span>(<span class="tk-par">int c</span>);</code><p>Checks whether the character is printable.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_toupper</span>(<span class="tk-par">int c</span>);</code><p>Converts a character to uppercase.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_tolower</span>(<span class="tk-par">int c</span>);</code><p>Converts a character to lowercase.</p></li>
+					</ul>
+				</details>
+				<details class="fn-group" id="cat-mem" open>
+					<summary><h3>Memory functions</h3> <span class="fn-count"></span></summary>
+					<ul class="fn-list">
+						<li class="fn-card"><code><span class="tk-ret">void *</span><span class="tk-fn">ft_memset</span>(<span class="tk-par">void *b, int c, size_t n</span>);</code><p>Fills a memory area with a byte.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_bzero</span>(<span class="tk-par">void *s, size_t n</span>);</code><p>Sets a memory area to zero.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void *</span><span class="tk-fn">ft_memcpy</span>(<span class="tk-par">void *dest, const void *src, size_t count</span>);</code><p>Copies a memory area.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void *</span><span class="tk-fn">ft_memmove</span>(<span class="tk-par">void *dest, const void *src, size_t size</span>);</code><p>Copies a memory area, handling overlaps.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void *</span><span class="tk-fn">ft_memchr</span>(<span class="tk-par">const void *s, int c, size_t n</span>);</code><p>Searches for a byte in a memory area.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_memcmp</span>(<span class="tk-par">const void *s1, const void *s2, size_t n</span>);</code><p>Compares two memory areas.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void *</span><span class="tk-fn">ft_calloc</span>(<span class="tk-par">size_t n, size_t size</span>);</code><p>Allocates a memory area and sets it to zero.</p></li>
+					</ul>
+				</details>
+				<details class="fn-group" id="cat-str" open>
+					<summary><h3>String functions</h3> <span class="fn-count"></span></summary>
+					<ul class="fn-list">
+						<li class="fn-card"><code><span class="tk-ret">size_t </span><span class="tk-fn">ft_strlen</span>(<span class="tk-par">const char *s</span>);</code><p>Computes the length of a string.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">size_t </span><span class="tk-fn">ft_strlcpy</span>(<span class="tk-par">char *dest, const char *src, size_t size</span>);</code><p>Copies a string with a size limit.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">size_t </span><span class="tk-fn">ft_strlcat</span>(<span class="tk-par">char *dest, const char *src, size_t size</span>);</code><p>Concatenates a string with a size limit.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">char *</span><span class="tk-fn">ft_strchr</span>(<span class="tk-par">const char *s, int c</span>);</code><p>Searches for a character in a string (from the start).</p></li>
+						<li class="fn-card"><code><span class="tk-ret">char *</span><span class="tk-fn">ft_strrchr</span>(<span class="tk-par">const char *s, int c</span>);</code><p>Searches for a character in a string (from the end).</p></li>
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_strncmp</span>(<span class="tk-par">const char *s1, const char *s2, size_t n</span>);</code><p>Compares two strings over n characters.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">char *</span><span class="tk-fn">ft_strnstr</span>(<span class="tk-par">const char *big, const char *little, size_t len</span>);</code><p>Searches for a substring in a string.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">char *</span><span class="tk-fn">ft_strdup</span>(<span class="tk-par">const char *s</span>);</code><p>Duplicates a string.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">char *</span><span class="tk-fn">ft_substr</span>(<span class="tk-par">char const *s, unsigned int start, size_t len</span>);</code><p>Extracts a substring.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">char *</span><span class="tk-fn">ft_strjoin</span>(<span class="tk-par">char const *s1, char const *s2</span>);</code><p>Concatenates two strings.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">char *</span><span class="tk-fn">ft_strtrim</span>(<span class="tk-par">char const *s1, char const *set</span>);</code><p>Removes characters from the start and end of a string.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">char **</span><span class="tk-fn">ft_split</span>(<span class="tk-par">char const *s, char c</span>);</code><p>Splits a string on a delimiter.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">char *</span><span class="tk-fn">ft_strmapi</span>(<span class="tk-par">char const *s, char (*f)(unsigned int, char)</span>);</code><p>Applies a function to each character and returns a new string.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_striteri</span>(<span class="tk-par">char *s, void (*f)(unsigned int, char *)</span>);</code><p>Applies a function to each character, modifying the string in place.</p></li>
+					</ul>
+				</details>
+				<details class="fn-group" id="cat-conv" open>
+					<summary><h3>Conversion functions</h3> <span class="fn-count"></span></summary>
+					<ul class="fn-list">
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_atoi</span>(<span class="tk-par">const char *str</span>);</code><p>Converts a string to an integer.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">char *</span><span class="tk-fn">ft_itoa</span>(<span class="tk-par">int n</span>);</code><p>Converts an integer to a string.</p></li>
+					</ul>
+					<p><code>ft_toupper</code> and <code>ft_tolower</code> also convert a character: they are listed with the character functions.</p>
+				</details>
+				<details class="fn-group" id="cat-out" open>
+					<summary><h3>Output functions</h3> <span class="fn-count"></span></summary>
+					<ul class="fn-list">
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_putchar_fd</span>(<span class="tk-par">char c, int fd</span>);</code><p>Writes a character to a file descriptor.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_putstr_fd</span>(<span class="tk-par">char *s, int fd</span>);</code><p>Writes a string to a file descriptor.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_putendl_fd</span>(<span class="tk-par">char *s, int fd</span>);</code><p>Writes a string followed by a newline to a file descriptor.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_putnbr_fd</span>(<span class="tk-par">int n, int fd</span>);</code><p>Writes an integer to a file descriptor.</p></li>
+					</ul>
+				</details>
+				<details class="fn-group" id="cat-lst" open>
+					<summary><h3>Linked list functions</h3> <span class="fn-count"></span></summary>
+					<p>They use the <code>t_list</code> structure defined in <code>libft.h</code>, which holds a <code>content</code> pointer and a <code>next</code> pointer to the following element.</p>
+					<ul class="fn-list">
+						<li class="fn-card"><code><span class="tk-ret">t_list *</span><span class="tk-fn">ft_lstnew</span>(<span class="tk-par">void *content</span>);</code><p>Creates a new element.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_lstadd_front</span>(<span class="tk-par">t_list **lst, t_list *new</span>);</code><p>Adds an element at the front of the list.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_lstadd_back</span>(<span class="tk-par">t_list **lst, t_list *new</span>);</code><p>Adds an element at the end of the list.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">int </span><span class="tk-fn">ft_lstsize</span>(<span class="tk-par">t_list *lst</span>);</code><p>Returns the size of the list.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">t_list *</span><span class="tk-fn">ft_lstlast</span>(<span class="tk-par">t_list *lst</span>);</code><p>Returns the last element.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_lstdelone</span>(<span class="tk-par">t_list *lst, void (*del)(void *)</span>);</code><p>Deletes one element.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_lstclear</span>(<span class="tk-par">t_list **lst, void (*del)(void *)</span>);</code><p>Deletes the whole list.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">void </span><span class="tk-fn">ft_lstiter</span>(<span class="tk-par">t_list *lst, void (*f)(void *)</span>);</code><p>Applies a function to each element.</p></li>
+						<li class="fn-card"><code><span class="tk-ret">t_list *</span><span class="tk-fn">ft_lstmap</span>(<span class="tk-par">t_list *lst, void *(*f)(void *), void (*del)(void *)</span>);</code><p>Applies a function to each element and returns a new list.</p></li>
+					</ul>
+				</details>
 			</section>
 			<section>
 				<h2>See the code</h2>
@@ -120,5 +185,49 @@ make re       # recompiles everything</code></pre>
 				</div>
 			</section>
 		</main>
+		<span id="libft-i18n" hidden data-copy="Copy" data-copied="Copied!" data-copyfail="Selected: Ctrl+C" data-copyaria="Copy the command"></span>
+		<script>
+		(function () {
+			var t = document.getElementById("libft-i18n").dataset;
+			var groups = document.querySelectorAll(".fn-group");
+			var cards = document.querySelectorAll(".fn-card");
+			groups.forEach(function (g) {
+				g.querySelector(".fn-count").textContent = "(" + g.querySelectorAll(".fn-card").length + ")";
+			});
+			document.querySelector("[data-stat=functions]").textContent = cards.length;
+			document.querySelector("[data-stat=categories]").textContent = groups.length;
+			document.querySelectorAll(".stats [hidden]").forEach(function (li) { li.hidden = false; });
+			document.querySelectorAll("pre.cmd").forEach(function (pre) {
+				var code = pre.querySelector("code");
+				var btn = document.createElement("button");
+				btn.type = "button";
+				btn.className = "copy-btn";
+				btn.textContent = t.copy;
+				btn.setAttribute("aria-label", t.copyaria);
+				btn.addEventListener("click", function () {
+					var text = code.textContent;
+					var done = function (label) {
+						btn.textContent = label;
+						setTimeout(function () { btn.textContent = t.copy; }, 1500);
+					};
+					var fallback = function () {
+						var r = document.createRange();
+						r.selectNodeContents(code);
+						var s = window.getSelection();
+						s.removeAllRanges();
+						s.addRange(r);
+						done(t.copyfail);
+					};
+					if (navigator.clipboard && window.isSecureContext) {
+						navigator.clipboard.writeText(text).then(function () { done(t.copied); }, fallback);
+					} else {
+						fallback();
+					}
+				});
+				pre.classList.add("has-copy");
+				pre.appendChild(btn);
+			});
+		})();
+		</script>
 	</body>
 </html>
